@@ -27,7 +27,7 @@ An autonomous AI research agent that runs on AWS Lambda MicroVMs with a React ch
 
 ## Prerequisites
 
-- **AWS CLI v2.28+** (required for `bedrock-agentcore-control` and `lambda-microvms` commands)
+- **AWS CLI v2.35.10+** (required for `lambda-microvms` commands; `bedrock-agentcore-control` requires v2.28+)
 - Node.js 18+ (for the frontend)
 - Python 3 with `pip3` (for building the Lambda layer)
 - An AWS account with Lambda MicroVMs access (us-east-1)
@@ -41,7 +41,7 @@ An autonomous AI research agent that runs on AWS Lambda MicroVMs with a React ch
 aws --version
 ```
 
-If your version is below 2.28, commands like `bedrock-agentcore-control` and `lambda-microvms` will fail with an "Invalid choice" error. Upgrade with:
+If your version is below 2.35.10, `lambda-microvms` (and on versions below 2.28, `bedrock-agentcore-control`) will fail with an "Invalid choice" error. Upgrade with:
 
 ```bash
 # macOS
@@ -436,7 +436,7 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 
 ## Troubleshooting
 
-- **"Invalid choice" from AWS CLI**: Your CLI version is too old. Run `aws --version` — you need v2.28+. See the [Prerequisites](#verify-your-aws-cli-version) section for upgrade instructions.
+- **"Invalid choice" from AWS CLI**: Your CLI version is too old. Run `aws --version` — you need v2.35.10+ for `lambda-microvms` (and v2.28+ for `bedrock-agentcore-control`). See the [Prerequisites](#verify-your-aws-cli-version) section for upgrade instructions.
 - **"CloudWatch Logs role ARN must be set in account settings"**: Your AWS account hasn't been configured for API Gateway access logging yet. See the [API Gateway CloudWatch Logs](#api-gateway-cloudwatch-logs-one-time-account-setup) setup in Prerequisites.
 - **`pip: command not found` during `build-layer.sh`**: Your system uses `pip3` instead of `pip`. The script has been updated to use `pip3`, but if you're on an older version, edit `build-layer.sh` to use whichever is available.
 - **Bedrock access denied**: Verify the execution role has `bedrock:InvokeModel` on both `foundation-model` and `inference-profile` ARNs.
